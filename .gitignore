@@ -1,0 +1,4 @@
+*.bak
+*.hm-backup
+*~
+.DS_Store
