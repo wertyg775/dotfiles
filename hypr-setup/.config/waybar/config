@@ -17,6 +17,7 @@
         "group/pill-center"
     ],
     "modules-right": [
+        "custom/recording",
         "group/pill-right1",
         "group/pill-right2",
         "group/pill-right3"
@@ -166,6 +167,15 @@
         "format-plugged": " {capacity}%",
         "format-alt": "{time} {icon}",
         "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+    },
+
+    "custom/recording": {
+        "exec": "bash /home/danish/.config/waybar/recording-status.sh",
+        "return-type": "json",
+        "interval": 1,
+        "signal": 8,
+        "on-click": "/home/danish/.config/hypr/screen-record.sh stop",
+        "tooltip": true
     },
 
     "custom/power": {

@@ -141,6 +141,43 @@ tooltip {
     animation-direction: alternate;
 }
 
+#custom-recording.idle {
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+}
+
+#custom-recording.recording {
+    background-color: alpha(@base, 0.88);
+    color: @red;
+    border-radius: 12px;
+    padding: 0 10px;
+    margin: 0 4px;
+    border: 1px solid alpha(@red, 0.75);
+    animation-name: rec-pulse;
+    animation-duration: 1.2s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#custom-recording.recording:hover {
+    color: @base;
+    background-color: @red;
+}
+
+@keyframes rec-pulse {
+    from {
+        border-color: alpha(@red, 0.85);
+        color: @red;
+    }
+    to {
+        border-color: alpha(@red, 0.30);
+        color: alpha(@red, 0.65);
+    }
+}
+
 #custom-power {
     color: @red;
     padding: 0 6px;

@@ -58,10 +58,8 @@ local menu        = "pkill rofi || rofi -show drun"
 hl.on("hyprland.start", function ()
   hl.exec_cmd("waybar")
 
-  -- Let systemd user units see the Wayland session, then start the
-  -- Home Manager-managed vicinae.service directly. graphical-session.target
-  -- cannot be started manually (RefuseManualStart=yes).
-  hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE && systemctl --user start vicinae.service")
+  -- Let systemd user units see the Wayland session.
+  hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE")
 
   -- Wallpaper: start awww-daemon, wait for it to be ready, then set the image.
   hl.exec_cmd("awww-daemon")
@@ -331,9 +329,11 @@ hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
-hl.bind(mainMod .. " + ALT + R", hl.dsp.exec_cmd("/home/danish/.config/hypr/screen-record.sh"))
-hl.bind("Print",         hl.dsp.exec_cmd("/home/danish/.config/hypr/screenshot.sh area"))
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd("/home/danish/.config/hypr/screenshot.sh full"))
+hl.bind("Print",                hl.dsp.exec_cmd("/home/danish/.config/hypr/screenshot.sh area"))
+hl.bind("SHIFT + Print",        hl.dsp.exec_cmd("/home/danish/.config/hypr/screenshot.sh full"))
+hl.bind("ALT + Print",          hl.dsp.exec_cmd("/home/danish/.config/hypr/screenshot.sh annotate"))
+hl.bind("CTRL + Print",         hl.dsp.exec_cmd("/home/danish/.config/hypr/screen-record.sh area"))
+hl.bind("CTRL + SHIFT + Print", hl.dsp.exec_cmd("/home/danish/.config/hypr/screen-record.sh full"))
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode= "maximized", action = "toggle" }))
@@ -445,14 +445,6 @@ hl.window_rule({
 })
 
 -- Layer rules also return a handle.
-
--- Blur the vicinae launcher behind its transparent background.
-hl.layer_rule({
-    name         = "vicinae-blur",
-    match        = { namespace = "vicinae" },
-    blur         = true,
-    ignore_alpha = 0,
-})
 -- local overlayLayerRule = hl.layer_rule({
 --     name  = "no-anim-overlay",
 --     match = { namespace = "^my-overlay$" },
